@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registration Data</title>
+<style>
+:root {
+  --primary-color: #2563eb;
+  --primary-hover: #1d4ed8;
+  --bg-color: #f1f5f9;
+  --card-bg: #ffffff;
+  --text-color: #1e293b;
+  --border-color: #e2e8f0;
+  --shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+body{
+  font-family:'Segoe UI',system-ui,sans-serif;
+  background:var(--bg-color);
+  color:var(--text-color);
+  padding:15px;
+}
+.container{
+  max-width:640px;
+  margin:auto;
+  background:var(--card-bg);
+  border-radius:16px;
+  padding:25px;
+  box-shadow:var(--shadow);
+}
+.page-header{
+  text-align:center;
+  margin-bottom:20px;
+}
+.page-header h1{
+  color:var(--primary-color);
+  margin-bottom:5px;
+}
+.page-header p{
+  color:#64748b;
+}
+h2{
+  text-align:center;
+  color:var(--primary-color);
+  margin-bottom:20px;
+}
+h3{
+  color:var(--primary-color);
+  margin-bottom:15px;
+}
+.form-section{
+  background:#f8fafc;
+  border:1px solid var(--border-color);
+  border-radius:12px;
+  padding:20px;
+  margin-bottom:25px;
+}
+ 
+/* One field per row */
+#registration-form{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+.form-field{
+  display:flex;
+  flex-direction:column;
+}
+.form-field label{
+  margin-bottom:6px;
+  font-weight:600;
+}
+input,
+select{
+  height:44px;
+  border:1px solid #cbd5e1;
+  border-radius:8px;
+  padding:0 12px;
+  width:100%;
+  font-size:16px;
+  transition:all .3s ease;
+}
+input:focus,
+select:focus{
+  outline:none;
+  border-color:var(--primary-color);
+  box-shadow:0 0 0 3px rgba(37,99,235,.15);
+}
+.checkbox-group{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  padding-top:4px;
+}
+.checkbox-group label{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-weight:normal;
+}
+.checkbox-group input{
+  width:18px;
+  height:18px;
+}
+.error-msg{
+  color:#dc2626;
+  font-size:13px;
+  margin-top:5px;
+  min-height:16px;
+}
+.field-note{
+  font-size:13px;
+  color:#64748b;
+  margin-top:8px;
+  padding:10px 12px;
+  background:#eff6ff;
+  border-left:3px solid var(--primary-color);
+  border-radius:6px;
+  line-height:1.5;
+  font-weight:normal;
+}
+.form-banner{
+  display:none;
+  background:#fef2f2;
+  border:1px solid #fca5a5;
+  color:#b91c1c;
+  border-radius:8px;
+  padding:12px 14px;
+  margin-bottom:16px;
+  font-size:14px;
+  font-weight:600;
+}
+.form-banner.show{
+  display:block;
+}
+.form-field.invalid input,
+.form-field.invalid select{
+  border-color:#dc2626;
+}
+.form-field.invalid input:focus,
+.form-field.invalid select:focus{
+  box-shadow:0 0 0 3px rgba(220,38,38,.15);
+}
+button{
+  background:var(--primary-color);
+  color:white;
+  border:none;
+  padding:14px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:600;
+  font-size:16px;
+  width:100%;
+  transition:all .3s ease;
+}
+button:hover{
+  background:var(--primary-hover);
+}
+#confirmation-modal{
+  display:none;
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:90%;
+  max-width:600px;
+  background:white;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 15px 30px rgba(0,0,0,0.25);
+  z-index:1000;
+}
+#confirmation-modal .modal-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:15px;
+}
+#confirmation-modal .modal-actions button{
+  flex:1 1 140px;
+}
+#confirmation-modal .cancel-btn{
+  background:#94a3b8;
+}
+#confirmation-modal .cancel-btn:hover{
+  background:#64748b;
+}
+@media(max-width:600px){
+  body{
+    padding:10px;
+  }
+  .container{
+    padding:16px;
+    border-radius:12px;
+  }
+  h2{
+    font-size:1.4rem;
+  }
+  .page-header h1{
+    font-size:1.5rem;
+  }
+  #confirmation-modal{
+    padding:18px;
+  }
+  #confirmation-modal .modal-actions button{
+    flex:1 1 100%;
+  }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="page-header">
+    <h1>Training Registration Portal</h1>
+    <p>KA Sisters Training in KGF on 2nd, 3rd &amp; 4th October, 2026</p>
+</div>
+<div class="form-section">
+<form id="registration-form">
+ 
+<div class="form-banner" id="form-banner"></div>
+ 
+<div class="form-field" id="field-name">
+<label for="name-select">Name <span aria-hidden="true">*</span></label>
+<select id="name-select">
+<option value="">-- Select a name --</option>
+<option value="__new__">➕ Add new name</option>
+</select>
+<input type="text" id="name" placeholder="Enter new name" style="display:none;margin-top:8px">
+<div class="error-msg" id="err-name"></div>
+</div>
+ 
+<div class="form-field">
+<label for="language">Language</label>
+<select id="language">
+<option>English</option>
+<option>Kannada</option>
+<option>Tamil</option>
+</select>
+</div>
+ 
+<div class="form-field">
+<label for="district">District</label>
+<select id="district">
+<option>Hebbagodi</option>
+<option>IndraNagar</option>
+<option>RM Nagar</option>
+</select>
+</div>
+ 
+<div class="form-field">
+<label for="fee">Registration Fee Paid</label>
+<select id="fee">
+<option value="No" selected>No</option>
+<option value="Yes">Yes</option>
+</select>
+</div>
+ 
+<div class="form-field">
+<label for="accommodation">Accommodation</label>
+<select id="accommodation">
+<option value="No" selected>No</option>
+<option value="Saints House">Saints House</option>
+<option value="Hotel Room">Hotel Room</option>
+</select>
+<p class="field-note">Accommodation for saints from other localities will be arranged in the houses of KGF saints. If a hotel room stay (single/sharing) is needed &mdash; room rent payable by the beneficiary &mdash; kindly inform the coordinating sisters in advance.</p>
+</div>
+ 
+<div class="form-field" id="field-accompanied">
+<label>Accompanied By</label>
+<div class="checkbox-group">
+<label><input type="checkbox" id="children"> Children</label>
+<label><input type="checkbox" id="spouse"> Spouse</label>
+</div>
+<div class="error-msg" id="err-accompanied"></div>
+</div>
+ 
+<div class="form-field" id="field-age">
+<label for="age">Age <span aria-hidden="true">*</span></label>
+<input type="number" id="age" min="1" max="120">
+<div class="error-msg" id="err-age"></div>
+</div>
+ 
+<div class="form-field" id="field-arrival">
+<label for="arrival">Arrival Date & Time <span aria-hidden="true">*</span></label>
+<input type="datetime-local" id="arrival">
+<div class="error-msg" id="err-arrival"></div>
+</div>
+ 
+<div class="form-field" id="field-departure">
+<label for="departure">Departure Date & Time <span aria-hidden="true">*</span></label>
+<input type="datetime-local" id="departure">
+<div class="error-msg" id="err-departure"></div>
+</div>
+ 
+<button type="button" onclick="previewRegistration()">Submit</button>
+</form>
+</div>
+</div>
+<div id="confirmation-modal">
+<h3>Confirm Registration</h3>
+<div id="confirmation-content"></div>
+<div class="modal-actions">
+<button onclick="finalSubmit()">Confirm</button>
+<button class="cancel-btn" onclick="closeModal()">Cancel</button>
+</div>
+</div>
+<script>
+const scriptURL = "https://script.google.com/macros/s/AKfycbyobnd_Or4X3TwFMc4GRiYj6jy-I7IHyaZmj0kQp2VrvvP7vCiEsJv_PAXFUcPGSqO4mw/exec";
+ 
+// Fields that can show validation errors
+const VALIDATED_FIELDS = ["name","age","arrival","departure"];
+ 
+/* -------------------------------------------------------------
+   Data loading from Google Sheet (via Apps Script JSONP)
+   - If names come back, the Name field becomes a dropdown.
+   - Selecting a name auto-fills the rest of the form for editing.
+   - If the sheet is empty/fresh, Name stays a plain text input.
+------------------------------------------------------------- */
+ 
+let headers = [];      // header row from the sheet
+let currentId = "";
+let sheetRows = [];    // data rows (excluding header)
+let colIndex = {};     // maps a logical field -> column index
+ 
+// How sheet headers map to form fields (header text is matched
+// case-insensitively; extra whitespace ignored).
+const HEADER_MAP = {
+    id:            ["id"],
+    name:          ["name"],
+    language:      ["language"],
+    district:      ["district"],
+    fee:           ["registration fee paid","fee paid","fee"],
+    accommodation: ["accommodation"],
+    accompanied:   ["accompanied by","accompanied"],
+    age:           ["age"],
+    arrival:       ["arrival date & time","arrival","arrival date and time"],
+    departure:     ["departure date & time","departure","departure date and time"]
+};
+ 
+function norm(s){
+    return String(s == null ? "" : s).trim().toLowerCase();
+}
+ 
+function buildColumnIndex(){
+    colIndex = {};
+    const normalized = headers.map(norm);
+    Object.keys(HEADER_MAP).forEach(field=>{
+        for(const alias of HEADER_MAP[field]){
+            const idx = normalized.indexOf(norm(alias));
+            if(idx !== -1){
+                colIndex[field] = idx;
+                break;
+            }
+        }
+    });
+}
+ 
+// Apps Script calls this via JSONP: ...?callback=handleData
+window.handleData = function(data){
+    if(!Array.isArray(data) || data.length < 1){
+        return; // nothing usable; dropdown just stays empty
+    }
+    headers = data[0];
+    sheetRows = data.slice(1);
+    buildColumnIndex();
+ 
+    const nameCol = colIndex.name;
+    const names = (nameCol === undefined)
+        ? []
+        : sheetRows
+            .map(r => (r[nameCol] == null ? "" : String(r[nameCol]).trim()))
+            .filter(Boolean);
+ 
+    populateNameDropdown(names);
+};
+ 
+// Reset every field except the Name control back to its default value.
+function resetOtherFields(){
+    document.getElementById("language").value = "English";
+    document.getElementById("district").selectedIndex = 0;
+    document.getElementById("fee").value = "No";
+    document.getElementById("accommodation").value = "No";
+    document.getElementById("children").checked = false;
+    document.getElementById("spouse").checked = false;
+    document.getElementById("age").value = "";
+    document.getElementById("arrival").value = "";
+    document.getElementById("departure").value = "";
+ 
+    // clear any validation highlights on those fields
+    ["age","arrival","departure"].forEach(clearError);
+    hideBanner();
+}
+
+// (Re)build the Name dropdown options while preserving the fixed
+// "-- Select a name --" and "Add new name" entries.
+function populateNameDropdown(names){
+    const select = document.getElementById("name-select");
+    const previous = select.value;
+ 
+    select.innerHTML =
+        '<option value="">-- Select a name --</option>' +
+        '<option value="__new__">➕ Add new name</option>';
+ 
+    const seen = new Set();
+    (names || []).forEach(n=>{
+        if(seen.has(n)) return;
+        seen.add(n);
+        const opt = document.createElement("option");
+        opt.value = n;
+        opt.textContent = n;
+        select.appendChild(opt);
+    });
+ 
+    // Restore prior selection if it still exists
+    if(previous && [...select.options].some(o => o.value === previous)){
+        select.value = previous;
+    }
+}
+ 
+// Handle switching between "pick existing" and "add new"
+function onNameSelectChange(){
+    const select = document.getElementById("name-select");
+    const input = document.getElementById("name");
+    clearError("name");
+ 
+    if(select.value === "__new__"){
+        currentId = "";
+	resetOtherFields();
+        // Show the text box for a brand-new name
+        input.value = "";
+        input.style.display = "";
+        input.focus();
+    } else {
+        input.style.display = "none";
+        input.value = select.value;   // keep hidden input in sync for validation/submit
+        if(select.value){
+            fillFormFromSheet(select.value);
+        }
+    }
+}
+
+// Reset every field except the Name control back to its default value.
+function resetOtherFields(){
+    document.getElementById("language").value = "English";
+    document.getElementById("district").selectedIndex = 0;
+    document.getElementById("fee").value = "No";
+    document.getElementById("accommodation").value = "No";
+    document.getElementById("children").checked = false;
+    document.getElementById("spouse").checked = false;
+    document.getElementById("age").value = "";
+    document.getElementById("arrival").value = "";
+    document.getElementById("departure").value = "";
+ 
+    // clear any validation highlights on those fields
+    ["age","arrival","departure"].forEach(clearError);
+    hideBanner();
+}
+ 
+// Re-fetch the sheet (used after a successful save to refresh the dropdown)
+function reloadSheetData(){
+    if(scriptURL === "YOUR_APPS_SCRIPT_URL_HERE") return;
+    const s = document.createElement("script");
+    // cache-buster so the browser doesn't serve a stale response
+    s.src = scriptURL + (scriptURL.includes("?") ? "&" : "?") + "callback=handleData&_=" + Date.now();
+    s.onload = ()=> s.remove();
+    s.onerror = ()=> s.remove();
+    document.body.appendChild(s);
+}
+ 
+function findRowByName(name){
+    const nameCol = colIndex.name;
+    return sheetRows.find(r => String(r[nameCol]).trim() === name);
+}
+ 
+function setSelectValue(id, value){
+    const el = document.getElementById(id);
+    const v = String(value == null ? "" : value).trim();
+    for(const opt of el.options){
+        if(norm(opt.value) === norm(v) || norm(opt.textContent) === norm(v)){
+            el.value = opt.value;
+            return;
+        }
+    }
+}
+ 
+function cell(row, field){
+    const idx = colIndex[field];
+    if(idx === undefined || row[idx] == null) return "";
+    return String(row[idx]).trim();
+}
+ 
+function fillFormFromSheet(name){
+    const row = findRowByName(name);
+    if(!row) return;
+ 
+    currentId = (colIndex.id !== undefined && row[colIndex.id] != null)? String(row[colIndex.id]).trim(): "";
+    if(colIndex.language      !== undefined) setSelectValue("language", cell(row,"language"));
+    if(colIndex.district      !== undefined) setSelectValue("district", cell(row,"district"));
+    if(colIndex.fee           !== undefined) setSelectValue("fee", cell(row,"fee"));
+    if(colIndex.accommodation !== undefined) setSelectValue("accommodation", cell(row,"accommodation"));
+    if(colIndex.age           !== undefined) document.getElementById("age").value = cell(row,"age");
+    if(colIndex.arrival       !== undefined) document.getElementById("arrival").value = toDateTimeLocal(cell(row,"arrival"));
+    if(colIndex.departure     !== undefined) document.getElementById("departure").value = toDateTimeLocal(cell(row,"departure"));
+ 
+    // Accompanied By: check boxes based on comma/slash separated text
+    if(colIndex.accompanied !== undefined){
+        const acc = norm(cell(row,"accompanied"));
+        document.getElementById("children").checked = acc.includes("child");
+        document.getElementById("spouse").checked   = acc.includes("spouse");
+    }
+}
+ 
+// Convert various date strings to the "YYYY-MM-DDTHH:mm" format
+// required by <input type="datetime-local">. Returns "" if unparseable.
+function toDateTimeLocal(value){
+    if(!value) return "";
+    // Already in the right shape?
+    if(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(value)){
+        return value.slice(0,16);
+    }
+    const d = new Date(value);
+    if(isNaN(d.getTime())) return "";
+    const pad = n => String(n).padStart(2,"0");
+    return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+ 
+// Kick off the JSONP load (only if a real URL is configured)
+(function loadSheetData(){
+    if(scriptURL === "YOUR_APPS_SCRIPT_URL_HERE") return;
+    const s = document.createElement("script");
+    s.src = scriptURL + (scriptURL.includes("?") ? "&" : "?") + "callback=handleData&_=" + Date.now();
+    s.onload = ()=> s.remove();
+    s.onerror = ()=> {
+        console.warn("Could not load sheet data; Name stays a text field.");
+        s.remove();
+    };
+    document.body.appendChild(s);
+})();
+ 
+// Returns the effective Name: the typed value when adding a new name,
+// otherwise the dropdown selection.
+function getNameValue(){
+    const select = document.getElementById("name-select");
+    if(select.value === "__new__"){
+        return document.getElementById("name").value.trim();
+    }
+    return (select.value || "").trim();
+}
+ 
+function setError(fieldKey, message){
+    document.getElementById("field-" + fieldKey).classList.add("invalid");
+    document.getElementById("err-" + fieldKey).textContent = message;
+}
+ 
+function clearError(fieldKey){
+    document.getElementById("field-" + fieldKey).classList.remove("invalid");
+    document.getElementById("err-" + fieldKey).textContent = "";
+}
+ 
+function hideBanner(){
+    document.getElementById("form-banner").classList.remove("show");
+}
+ 
+function validateForm(){
+    let valid = true;
+ 
+    // Reset all errors
+    VALIDATED_FIELDS.forEach(clearError);
+    hideBanner();
+ 
+    // Name: required, letters/spaces only
+    const name = getNameValue();
+    if(!name){
+        setError("name","Please select a name or add a new one.");
+        valid = false;
+    } else if(!/^[A-Za-z .'-]+$/.test(name)){
+        setError("name","Name can contain only letters and spaces.");
+        valid = false;
+    }
+ 
+    // Age: required, 1-120
+    const ageValue = document.getElementById("age").value;
+    const age = Number(ageValue);
+    if(ageValue === ""){
+        setError("age","Age is required.");
+        valid = false;
+    } else if(!Number.isInteger(age) || age < 1 || age > 120){
+        setError("age","Enter a valid age between 1 and 120.");
+        valid = false;
+    }
+ 
+    // Accompanied By: optional, no validation
+ 
+    // Arrival: required
+    const arrival = document.getElementById("arrival").value;
+    if(!arrival){
+        setError("arrival","Arrival date & time is required.");
+        valid = false;
+    }
+ 
+    // Departure: required and must be after arrival
+    const departure = document.getElementById("departure").value;
+    if(!departure){
+        setError("departure","Departure date & time is required.");
+        valid = false;
+    } else if(arrival && departure <= arrival){
+        setError("departure","Departure must be after arrival.");
+        valid = false;
+    }
+ 
+    if(!valid){
+        const banner = document.getElementById("form-banner");
+        banner.textContent = "Please fix the highlighted fields before submitting.";
+        banner.classList.add("show");
+ 
+        // Scroll to the first invalid field so the highlight is visible
+        const firstInvalid = document.querySelector(".form-field.invalid");
+        if(firstInvalid){
+            firstInvalid.scrollIntoView({ behavior:"smooth", block:"center" });
+        }
+    }
+ 
+    return valid;
+}
+ 
+function previewRegistration(){
+    if(!validateForm()){
+        return;
+    }
+ 
+    const children = document.getElementById("children").checked;
+    const spouse = document.getElementById("spouse").checked;
+    const accompaniedBy = [
+        children ? "Children" : null,
+        spouse ? "Spouse" : null
+    ].filter(Boolean).join(", ") || "None";
+ 
+    const val = id => document.getElementById(id).value || "-";
+ 
+    document.getElementById("confirmation-content").innerHTML =
+    `
+    <p><b>Name:</b> ${getNameValue() || "-"}</p>
+    <p><b>Language:</b> ${val("language")}</p>
+    <p><b>District:</b> ${val("district")}</p>
+    <p><b>Registration Fee Paid:</b> ${val("fee")}</p>
+    <p><b>Accommodation:</b> ${val("accommodation")}</p>
+    <p><b>Accompanied By:</b> ${accompaniedBy}</p>
+    <p><b>Age:</b> ${val("age")}</p>
+    <p><b>Arrival Date &amp; Time:</b> ${val("arrival")}</p>
+    <p><b>Departure Date &amp; Time:</b> ${val("departure")}</p>
+    `;
+    document.getElementById("confirmation-modal").style.display = "block";
+}
+ 
+function collectFormData(){
+    const children = document.getElementById("children").checked;
+    const spouse = document.getElementById("spouse").checked;
+    const accompaniedBy = [
+        children ? "Children" : null,
+        spouse ? "Spouse" : null
+    ].filter(Boolean).join(", ");
+ 
+    return {
+	"ID": currentId,
+        "Name": getNameValue(),
+        "Language": document.getElementById("language").value,
+        "District": document.getElementById("district").value,
+        "Registration Fee Paid": document.getElementById("fee").value,
+        "Accommodation": document.getElementById("accommodation").value,
+        "Accompanied By": accompaniedBy,
+        "Age": document.getElementById("age").value,
+        "Arrival Date & Time": document.getElementById("arrival").value,
+        "Departure Date & Time": document.getElementById("departure").value
+    };
+}
+ 
+function resetForm(){
+    document.getElementById("registration-form").reset();
+    const select = document.getElementById("name-select");
+    if(select){
+        select.value = "";       // back to "-- Select a name --"
+    }
+    const input = document.getElementById("name");
+    input.value = "";
+    currentId = "";
+    input.style.display = "none"; // hide the new-name text box again
+}
+ 
+function finalSubmit(){
+    const confirmBtn = document.querySelector("#confirmation-modal .modal-actions button");
+    const data = collectFormData();
+ 
+    if(scriptURL === "YOUR_APPS_SCRIPT_URL_HERE"){
+        // No backend configured yet — just reset locally.
+        resetForm();
+        closeModal();
+        return;
+    }
+ 
+    if(confirmBtn){
+        confirmBtn.disabled = true;
+        confirmBtn.textContent = "Saving...";
+    }
+ 
+    // Post to Apps Script. text/plain avoids a CORS preflight; the
+    // Apps Script doPost reads e.postData.contents and parses JSON.
+    fetch(scriptURL, {
+        method: "POST",
+        body: JSON.stringify(data),
+        headers: { "Content-Type": "text/plain;charset=utf-8" }
+    })
+    .then(res => res.json())
+    .then(result => {
+        if(result && result.status === "success"){
+		if (result.id){
+		      currentId = result.id;
+		}
+            alert("Registration saved successfully.");
+            resetForm();
+            closeModal();
+            reloadSheetData(); // refresh the Name dropdown / data with the latest sheet
+        } else {
+            alert("Could not save: " + (result && result.message ? result.message : "unknown error"));
+        }
+    })
+    .catch(err => {
+        alert("Error saving registration: " + err.message);
+    })
+    .finally(()=>{
+        if(confirmBtn){
+            confirmBtn.disabled = false;
+            confirmBtn.textContent = "Confirm";
+        }
+    });
+}
+ 
+function closeModal(){
+    document.getElementById("confirmation-modal").style.display = "none";
+}
+ 
+// Clear a field's error as soon as the user changes it
+["name","age","arrival","departure"].forEach(id=>{
+    document.getElementById(id).addEventListener("input", ()=> clearError(id));
+});
+ 
+// Name dropdown: switch between picking an existing name and adding a new one
+document.getElementById("name-select").addEventListener("change", onNameSelectChange);
+</script>
+</body>
+</html>
+ 
