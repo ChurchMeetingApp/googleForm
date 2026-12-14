@@ -412,7 +412,7 @@
       alert(`${name} registered successfully!`);
       btn.innerText = "Registered!";
       document.getElementById('newTraineeForm').reset();
-      document.getElementById('newTraineeSection').style.display = 'none';
+      document.getElementById('newTraineeSection').style.display = 'block';
       refreshData(name, function() {
         btn.disabled = false;
         btn.innerText = "Submit New Registration";
