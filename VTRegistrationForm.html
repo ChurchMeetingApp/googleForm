@@ -285,7 +285,8 @@
       document.getElementById('language').value = t.language || "";
       document.getElementById('bs').value = getTraineeBs(t, name);
       document.getElementById('location').value = t.location || "";
-      document.getElementById('fee-paid').checked = t.feePaid && t.feePaid.toString().trim() !== "";
+      const feeVal = (t.feePaid === undefined || t.feePaid === null) ? "" : t.feePaid.toString().trim().toLowerCase();
+      document.getElementById('fee-paid').checked = feeVal !== "" && !["false", "no", "not paid", "unpaid"].includes(feeVal);
  
       // If type already set, lock it
       if (t.type && (t.type.trim() === "FT" || t.type.trim() === "PT")) {
@@ -360,7 +361,7 @@
     fetch(scriptURL, {
       method: 'POST',
       mode: 'no-cors',
-      body: JSON.stringify({ action: "add", rowId: selectedRow, name, language: lang, bs, location: loc, type: type, ftMessages: sessions, feePaid })
+      body: JSON.stringify({ action: "add", rowId: selectedRow, name, language: lang, bs, location: loc, type: type, ftMessages: sessions, feePaid, feeStatus: feePaid ? "Paid" : "Not Paid" })
     }).then(() => {
       alert(`Registration updated successfully!\n\nTrainee: ${name}\nLanguage: ${lang}\nB/S: ${bs}\nLocation: ${loc}\nType: ${type}\nSessions: ${sessions || 'To be chosen later'}\nFee: ${feeText}`);
       btn.innerText = "Success!";
