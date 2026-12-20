@@ -48,6 +48,7 @@
     <div style="background: #e2e8f0; height: 8px; border-radius: 4px; overflow: hidden; width: 100%;">
       <div id="progress-fill" style="background: #16a34a; height: 100%; width: 0%; transition: width 0.8s ease-in-out;"></div>
     </div>
+    <div id="location-stats" style="margin-top: 10px; font-size: 13px; font-weight: 600; color: #475569; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;"></div>
   </div>
  
   <!-- ── NOT IN LIST BANNER ── -->
@@ -227,12 +228,18 @@
   function calculateStats() {
     const trainees = Object.values(traineeData);
     const total = trainees.length;
-    const filled = trainees.filter(t => t.type && t.type.toString().trim() !== "").length;
+    const filled = trainees.filter(t => t.location && t.location.toString().trim() !== "").length;
     const pct = total > 0 ? Math.round((filled / total) * 100) : 0;
     document.getElementById('reg-percent').innerText = pct;
     document.getElementById('reg-count').innerText = filled;
     document.getElementById('total-count').innerText = total;
     document.getElementById('progress-fill').style.width = pct + "%";
+
+    const locations = ["Hebbagodi", "Indira Nagar"];
+    document.getElementById('location-stats').innerHTML = locations.map(loc => {
+      const count = trainees.filter(t => t.location && t.location.toString().trim() === loc).length;
+      return `<span>${loc}: ${count}</span>`;
+    }).join('');
   }
  
   // ── REFRESH DATA ────────────────────────────────────────────────────────
